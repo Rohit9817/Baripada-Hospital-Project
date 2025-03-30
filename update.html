@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" integrity="sha384-/Y6pD6FV/Vv2HJnA6t+vslU6fwYXjCFtcEpHbNJ0lyAFsXTsjBbfaDjzALeQsN6M" crossorigin="anonymous">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="vendor/fontawesome/css/font-awesome.min.css"> 
+
+    <!-- Animate.css for animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <!-- WOW.js for animations -->
+    <link rel="stylesheet" href="css/animate.css" /> 
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="images/logo.png" />
+
+    <style>
+      .btn-outline-light:hover {
+        color: #0076d4;
+        background-color: #f8f9fa;
+        border-color: #f8f9fa;
+      }
+    </style>
+</head>
+<body style="background: -webkit-linear-gradient(left, #3931af, #00c6ff); color:white; padding-top:100px; text-align:center;">
+    
+    <h3>This page is under development and will be available soon.</h3><br><br>
+
+    <!-- Countdown Timer -->
+    <h4 id="redirect-text" class="mb-4 mt-7">
+        Redirecting to Previous Page in <span id="countdown" class="animate__animated">30</span> sec.
+    </h4>
+
+    <!-- Centered Button (WOW.js bounceIn restored) -->
+    <div class="d-flex justify-content-center mt-5 wow bounceIn" data-wow-delay="0.4s">
+        <a href="javascript:window.history.back();" class="btn btn-light text-primary">Back to Previous Page <i class="fa fa-angle-right"></i></a>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/jquery.min.js"></script> <!-- Load jQuery first -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js" integrity="sha384-b/U6ypiBEHpOf/4+1nzFpr53nxSS+GLCkfwBdFNTxtclqqenISfwAzpKaMNFNmj4" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/js/bootstrap.min.js" integrity="sha384-h0AbiXch4ZDo7tp9hKZ4TsHbi047NrKGLO3SEJAg45jXxnGIfYzk4Si90RDIqNm1" crossorigin="anonymous"></script>
+
+    <!-- WOW.js -->
+    <script src="js/wow.min.js"></script>
+    <script>
+      new WOW().init();  // Initialize WOW.js animations
+    </script>
+
+    <script>
+      // Countdown Timer Script
+      let timeLeft = 30;
+      const countdownElement = document.getElementById("countdown");
+      const redirectText = document.getElementById("redirect-text");
+
+      function updateCountdown() {
+        timeLeft--;
+        countdownElement.textContent = timeLeft;
+        countdownElement.classList.remove("animate__flipInX"); // Remove animation class
+        void countdownElement.offsetWidth; // Trigger reflow
+        countdownElement.classList.add("animate__flipInX"); // Reapply animation
+
+        // Apply pulse effect in the last 5 seconds
+        if (timeLeft === 5) {
+          redirectText.classList.add("animate__animated", "animate__pulse", "animate__infinite");
+        }
+
+        if (timeLeft === 0) {
+          // Remove pulse, apply fadeOutDown, then redirect
+          redirectText.classList.remove("animate__pulse", "animate__infinite");
+          redirectText.classList.add("animate__fadeOutDown");
+          setTimeout(() => window.history.back(), 800); // Redirect after animation
+        } else {
+          setTimeout(updateCountdown, 1000);
+        }
+      }
+
+      setTimeout(updateCountdown, 1000);
+    </script>
+
+</body>
+</html>
+
+
+
+<!-- 
+
+                  © 2025 Ramkrushna Mohanta. All rights reserved.  
+  
+This Baripada Hospital Project is developed for educational and project purposes. Unauthorized distribution or modification of this software without permission is prohibited. Strict legal action can be taken against violators.
+
+
+-->
